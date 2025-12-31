@@ -1,0 +1,481 @@
+SELECT * FROM patients
+
+select first_name, last_name, city  from patients;
+
+--where clause
+
+select first_name, last_name, from patients where city = 'Hamilton';
+
+select first_name, last_name from patients where city = 'Hamilton';
+
+select first_name, last_name from patients where gender = 'M';
+
+
+
+---Logical Operators-----
+---and---> both the con. is true---
+---or---
+
+select * from patients where city = 'Hamilton' and gender = 'M';
+
+select * from patients where city = 'Hamilton' or gender = 'M';
+
+
+
+----like operators----> wildcard characters---
+
+ ---%---> for all position
+--- _ -----> for single position
+ 
+  select * from patients where first_name like '%son%';
+ 
+  select * from patients where first_name like '%son';
+ 
+  select * from patients where city like 'a%';
+ 
+  select * from patients where first_name like '_h%';
+select *
+
+
+--between AND---
+
+select first_name, last_name, city, height from patients where height between 160 AND 180);
+
+
+select * first_name, last_name, city, height from patients where weight > 80;
+
+
+
+
+----- Aggrigate functions-----
+
+--sum--
+--avg--
+--count/ distinct--
+--max--
+--min--
+
+select sum(height) from patients;
+
+select avg(height) from patients;
+
+select count(distinct allergies) from patients;
+
+select max(height) from patients;
+
+select min(height) from patients;
+
+
+---
+
+---is Null--
+
+--> -- unknown/empty value
+
+select * from patients where allergies is null;
+
+
+-- Not null--
+
+select * from patients where allergies not null;
+
+ 
+ 
+ 
+ 
+ 
+ 
+ select * from patients
+
+---HAVING CLAUSE--
+
+----what is having clause  is alaways works with
+:-- the having clause is used to filter the group of data,
+
+-- where clause used for before grouping
+-- having clause filters after grouping
+
+
+--Q.purpose of having clause-
+--> beacuse WHERE cannot be used with aggregate functions
+--so if you want to apply a agg  condition on these functions, must use HAVING.
+
+select count(patient_id), city from patients
+group by city
+having count(patient_id) > 10;
+
+
+   select avg (height), city from patients
+   group by city
+   having avg (height) > 160;
+ 
+ 
+   --list allergies appearing more then thrice
+ 
+   select count(patient_id), allergies from patients
+   group by allergies
+   having count(patient_id) > 3;
+ 
+ 
+   select avg (height), city from patients where gender = 'M'
+   group by city
+   having avg (height) > 160;
+ 
+ 
+   -----Joins----
+
+
+--1) inner join
+--2) Right (outer) join
+--3) Left (Outer) join
+--4) Full (outer) join
+
+ 
+   ---Syntax---
+ 
+   --select table1.column1, table1.column2, table2.column1, table2.column2
+ 
+   select patients.first_name, patients.last_name, admissions.admission_date,admissions.discharge_date
+   from patients inner join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+ 
+ 
+  12/12/25---friday
+
+
+SELECT * from patients
+  --Joins--
+  --joins in my sql are used to combine rows and columns from 2 or more tablesbased on related column between them
+  -- there 4 types of joins in my sql
+ 
+ 1) --inner join
+   --it returns only the matching rows from both tables
+   --non matching rows are excluded
+ 
+ 2) --left (outer) join
+    --it returns all rows from the left table and matched rows from the right table,if no match right side will be null
+ 
+ 
+  3) --Right Table
+     --it returns all rows from the right table and matched rows from the left table,if no match left side will be null
+ 
+ 
+  4)-- full join
+   --it returns all rows from both table
+   --non matching rows from either table will be null
+ 
+   select patients.patient_id,patients.first_name, patients.last_name,admissions.admission_date, admissions.discharge_date
+   from patients join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+   select patients.patient_id,patients.first_name, patients.last_name,admissions.admission_date, admissions.discharge_date
+   from patients right join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+   select patients.patient_id,patients.first_name, patients.last_name,admissions.admission_date, admissions.discharge_date
+   from patients  left join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+   select patients.patient_id,patients.first_name, patients.last_name,admissions.admission_date, admissions.discharge_date
+   from patients full join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+   --list all the patients with diagnosis / first name last name/ gender / diagonosis
+
+   select patients.patient_id, patients.first_name, patients.last_name,patients.gender,admissions.diagnosis
+   from patients full join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+   --list all the patients even if they have never been addmited
+ 
+   select patients.patient_id, patients.first_name, patients.last_name, patients.gender, admission_date
+   from patients left join admissions
+   on patients.patient_id = admissions.patient_id;
+ 
+ 
+   -- show patients details who is suffering from cancer > (fn) (last name), diagnosis
+
+   select patients.patient_id, patients.first_name, patients.last_name, admissions.diagnosis
+   from patients full join admissions
+   on patients.patient_id = admissions.patient_id
+   where diagnosis = 'Cancer';
+ 
+ -- table name
+--Q.1) 
+select * emp_id, emp_name, dept from emp where dept = 'HR';
+
+--Q.2)
+select * from employee where dept = 'IT' and salary > 40000;
+
+--Q.3)
+select * from emp where salary between 300000 and 60000;
+
+--Q.4)
+select * from emp where city = 'Mumbai' and salary > 35000;
+
+--Q.5)
+select count(emp_id) , dept from emp
+group by dept;
+
+--Q.6)
+select count (emp_id), city, salary from emp 
+where salary > 30000 
+group by city;
+
+--Q.7)
+select count (emp_id), dept from emp
+group by dept
+having count (emp_id) > 2;
+
+--Q.8)
+select * from emp where hire_date 2020-01-01 and 2023-01-01 and dept = IT;
+
+
+--Q.9)
+select count (emp_id), city from emp
+group bycity
+having count (emp_id) > = 2;
+
+--Q.10)
+select count (emp_id), dept from emp
+where emp_name like 'S%'
+group by dept 
+having count (emp_id) > 5;
+
+
+--joins--
+
+
+--syntax--
+
+
+
+--display patient name along with their diagonosis and their specialty
+
+select t1.col1, 
+
+select patients.first_name, patients.last_name, admissions.diagnosis,
+doctors.specialty
+from patients join admissions
+on patients.patient_id = admissions.patient_id
+join doctors on admissions.attending_doctor_id = doctors.doctor_id;
+
+
+-- show all male patient and doctors with their diagonosis
+
+select patients.first_name, patients.last_name, admissions.diagnosis,
+doctors.first_name
+from patients join admissions
+on patients.patient_id = admissions.patient_id
+join doctors on admissions.attending_doctor_id = doctors.doctor_id;
+where patient.gender ='M';
+
+
+SELECT * FROM patients
+
+---ALLIAS---
+
+select max(height) as highest_height from patients;
+
+
+--------------------------SUBSQUERY----------------------------------------
+
+--What is sub query 
+--> A sub query(inner Query) is a sql wuery return inside Another Query (outer Query).
+--The result of the subquery(inner Query) is used by the outer query.
+--A sub query is inside another query it is also called an inner query or nested query.
+--The main query(outer query) uses a result of inner query(sub query)
+
+--Q. why we use sub query in hat will be used bySQL?
+-->To filter the data based on the result of another
+-- to compare the value with another rows
+-- it is used to return values that will be used by main query 
+
+
+---------TYPES OF SUBQUERY--------
+
+--Single rows sub queries 
+-- it returns only one value-one row and one column
+--usually it is used with comparatrive operators that is =,>,<,=>,=<
+
+-----MULTI ROW SUB QUERIES
+--it returns multiple values -one column and many rows
+--it is used with inclause
+
+
+-----MULTI COLUMN SUB QUERIES----
+--IT RETURNS MULTIPLE COLUMNS
+--it is used when we need one or more columns to compare
+
+
+
+
+--1) filetring data using result of another query
+--2)when logic is complex 
+--3) when no need of column from multiple table.
+
+--Advantages
+--1) we can develop easier logic using sub queris.
+--2) It is good for nested condition.
+
+--Disadvantages
+--1) performance issue with large database.
+
+select column_name
+from table_name
+where column_name = (select column_name from table_name);
+
+
+---Comparision --- joins vs subqueries---
+
+
+--Def
+--A join combine column from 2 or more tables based on common columns.A sub query(inner Query) is a sql wuery return inside Another Query (outer Query).
+--The result of the subquery(inner Query) is used by the outer query.
+
+--when we use join
+--1)to fetch the column from multiple tables
+--2)when need better performance
+--3)working with relational data
+
+---Advantage.
+--1) joins are fat for execution
+--2) it Optimize by query planner.
+
+
+---Disadvantage-
+--1) it is harder to read query with multiple table
+
+
+--Q. find patients who are older than the average height.
+
+select * from patients
+where height>(select avg(height) from patients);
+
+
+--Q.find the patients wjose weight is greater than the avg weight
+
+select * from patients
+where weight>(select avg(weight) from patients);
+
+--Q. find the patient with minimum
+
+select * from patients
+where height=(select min(height) from patients);
+
+
+
+----------------------------SET OPERATORS----------------------------
+
+There are 4 types of set operators in SQL
+1) union
+2) union all
+30 intersect
+40 minus/except
+
+
+-- set operators in sql are used to combine the result of 2 or more select queries 
+--they are work on rows and return the new result set
+
+
+
+-----*RULES*-----
+
+-- In select statementss must have same number of columns 
+-- The datatype of column must be compatible (same)
+-- The order of column must be the same
+
+
+
+1)UNION
+-->union combines the result of 2 or more queries
+-- it removes dublicate rows
+
+
+
+2)UNION ALL
+-->Union combines the result of 2 or more queries
+--it keeps the duplicate rows
+
+
+
+3)INTERSECT
+-->it returns only the common rows from 2 or more select queries
+
+
+4)EXCEPT-> in oracle it is used as MINUS
+-->it returns the rows from 1st query that are not in the second query
+
+
+
+SELECT * FROM patients
+
+---SUBQUERY----
+
+select * from patients
+where height>(select avg (height) from patients);
+
+--Q.find the patient having the second heighest height
+
+select * from patients
+where height=
+(select max(height) from patients
+ where height < (select max(height) from patients));
+ 
+ 
+select * from patients
+where weight=
+(select max(weight) from patients
+where weight < (select max(weight) from patients));
+
+
+select * from patients
+where height=
+(select max(height) from patients
+ where height < (select max(height) from patients
+ where height < (select max(height) from patients
+ where height < (select max(height) from patients))));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
